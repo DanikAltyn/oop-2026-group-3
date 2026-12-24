@@ -17,6 +17,18 @@ public class LibraryBook {
         availableCopies=0;
         totalCopies=5;
     }
+    public int getBookId() {
+        return bookId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getTotalCopies() {
+        return totalCopies;
+    }
+
     public int getAvailableCopies() {
         return availableCopies;
     }
@@ -41,7 +53,9 @@ public class LibraryBook {
     public LibraryBook(String title, int availableCopies, int totalCopies){
         this();
         setTitle(title);
-        setTotalCopies(totalCopies);
+        if (totalCopies > 0) {
+            this.totalCopies = totalCopies;
+        }
         this.availableCopies=0;
         if (availableCopies>=0 && availableCopies <= this.totalCopies){
             this.availableCopies=availableCopies;
