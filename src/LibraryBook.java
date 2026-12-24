@@ -34,6 +34,9 @@ public class LibraryBook {
             availableCopies = value - borrowed;
         }
     }
+    private boolean isValidQuantity(int amount){
+        return amount > 0;
+    }
 
     public LibraryBook(String name, int availableCopies, int totalCopies){
         this();
@@ -45,5 +48,26 @@ public class LibraryBook {
         }
     }
 
+
+    public boolean returnBooks(int amount) {
+        if (!isValidQuantity(amount) || amount > totalCopies - availableCopies) {
+            return false;
+        }
+        availableCopies += amount;
+        return true;
+    }
+
+    public boolean borrowBooks(int amount){
+        if(!isValidQuantity(amount) || amount > availableCopies){
+            return false;
+        }
+        availableCopies -= amount;
+        return true;
+    }
+
+    @Override
+    public String toString(){
+        return "ID: " + bookId + ", Name: " + title + ", State:" + availableCopies + ", Limit:" + totalCopies;
+    }
 
 }
