@@ -17,6 +17,9 @@ public class LibraryBook {
         availableCopies=0;
         totalCopies=5;
     }
+    public int getAvailableCopies() {
+        return availableCopies;
+    }
 
     public void setTitle(String title) {
         if(title!=null && !title.trim().isEmpty()) {
@@ -42,7 +45,5 @@ public class LibraryBook {
         }
     }
 
-    public int getAvailableCopies() {
-        return availableCopies;
-    }
+
 }
