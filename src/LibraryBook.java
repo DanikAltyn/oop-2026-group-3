@@ -28,7 +28,7 @@ public class LibraryBook {
     }
 
     public void setTotalCopies(int value) {
-        if (value < 0 && value >= totalCopies - availableCopies) {
+        if (value > 0 && value >= totalCopies - availableCopies) {
             int borrowed = totalCopies - availableCopies;
             totalCopies = value;
             availableCopies = value - borrowed;
@@ -38,7 +38,7 @@ public class LibraryBook {
         return amount > 0;
     }
 
-    public LibraryBook(String name, int availableCopies, int totalCopies){
+    public LibraryBook(String title, int availableCopies, int totalCopies){
         this();
         setTitle(title);
         setTotalCopies(totalCopies);
